@@ -1,6 +1,6 @@
 # LFM3-1.7B Android APK Project (MediaTek Helio G81-Ultra)
 
-This folder builds a native **arm64-v8a** Android `.apk` embedding `lfm3_helio_g81.c` compiled with ARMv8.2-A NEON (`-mcpu=cortex-a75.cortex-a55 -march=armv8.2-a+fp16`) and zero-copy `mmap` loading directly from Android's Downloads picker.
+This folder builds a native **arm64-v8a** Android `.apk` embedding `lfm3_helio_g81.c` compiled for ARMv8.2-A with FP16 (`-march=armv8.2-a+fp16`) and tuned for Cortex-A75 (`-mtune=cortex-a75`), with zero-copy `mmap` loading directly from Android's Downloads picker.
 
 ## Option 1: Build APK via GitHub Actions (No Android Studio Needed)
 1. Unzip this folder on your PC.

@@ -298,7 +298,7 @@ static void pin_current_thread(int cpu_id) {
     cpu_set_t cpuset;
     CPU_ZERO(&cpuset);
     CPU_SET(cpu_id, &cpuset);
-    (void)pthread_setaffinity_np(pthread_self(), sizeof(cpu_set_t), &cpuset);
+    (void)sched_setaffinity(0, sizeof(cpu_set_t), &cpuset);
 #else
     (void)cpu_id;
 #endif
@@ -523,8 +523,10 @@ static inline float vec_dot_q4_0_q8_0(int n,
             int32x4_t acc = vdupq_n_s32(0);
             /* Inline asm for sdot v0.4s, v1.16b, v2.16b so we compile without -march=+dotprod */
             __asm__ volatile(
+                ".arch_extension dotprod\n\t"
                 "sdot %0.4s, %1.16b, %2.16b\n\t"
                 "sdot %0.4s, %3.16b, %4.16b\n\t"
+                ".arch_extension nodotprod\n\t"
                 : "+w"(acc)
                 : "w"(q0), "w"(y0), "w"(q1), "w"(y1));
             int32_t sumi = vaddvq_s32(acc);

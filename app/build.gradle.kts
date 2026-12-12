@@ -21,7 +21,7 @@ android {
 
         externalNativeBuild {
             cmake {
-                cFlags("-O3 -std=c11 -mcpu=cortex-a75.cortex-a55 -march=armv8.2-a+fp16 -ffast-math -fno-math-errno")
+                cFlags("-O3 -std=c11 -mtune=cortex-a75 -march=armv8.2-a+fp16 -ffast-math -fno-math-errno")
                 arguments("-DANDROID_ARM_NEON=TRUE")
             }
         }
